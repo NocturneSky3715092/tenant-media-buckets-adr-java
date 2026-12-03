@@ -1,0 +1,19 @@
+# tenant-media-buckets-adr-java
+
+> Spring-style Java service that provisions per-tenant media buckets, issues tenant upload credentials, and revokes them during offboarding.
+
+## What this repository proves
+
+User outcome: Shows a concrete per-tenant storage workflow with setup, ingest handoff, and offboarding that stays coherent even if the backend changes.
+Use case: tenant-media-ingestion
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: java
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `infrai.storage.bucket.create`
+
+Infrai capabilities used: storage.bucket.create, storage.object.head, storage.object.presign, account.keys.create, account.keys.revoke
+Runnable entry points: see README.md
+Verification sources: `test/com/example/media/TenantMediaServiceTest.java`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
